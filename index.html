@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hash Generator System</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #0f172a;
+            color: white;
+        }
+        .box {
+            margin-top: 50px;
+        }
+        input {
+            padding: 10px;
+            width: 250px;
+            margin: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔐 Hash Generator System</h1>
+
+<div class="box">
+
+    <h3>Generate Hash</h3>
+    <input type="text" id="input1" placeholder="Enter text">
+    <br>
+    <button onclick="generate()">Generate</button>
+
+    <h3>Compare Strings</h3>
+    <input type="text" id="text1" placeholder="First string"><br>
+    <input type="text" id="text2" placeholder="Second string"><br>
+    <button onclick="compare()">Compare</button>
+
+    <div class="result" id="output"></div>
+
+</div>
+
+<script>
+function generateHash(input) {
+    if (input.length === 0) return -1;
+
+    let hash = 0;
+
+    for (let i = 0; i < input.length; i++) {
+        hash = (hash * 31 + input.charCodeAt(i) * (i + 1)) % 100000000;
+    }
+
+    hash = (hash * 97 + input.length * 13 + input.charCodeAt(0)) % 100000000;
+
+    return hash.toString().padStart(8, '0');
+}
+
+function generate() {
+    let text = document.getElementById("input1").value;
+    let hash = generateHash(text);
+
+    if (hash == -1) {
+        output.innerHTML = "❌ Empty input not allowed!";
+    } else {
+        output.innerHTML = "✅ Hash: " + hash;
+    }
+}
+
+function compare() {
+    let t1 = document.getElementById("text1").value;
+    let t2 = document.getElementById("text2").value;
+
+    let h1 = generateHash(t1);
+    let h2 = generateHash(t2);
+
+    if (h1 == -1 || h2 == -1) {
+        output.innerHTML = "❌ Empty input not allowed!";
+    } else if (h1 === h2) {
+        output.innerHTML = "🟢 SAME HASH → Data identical";
+    } else {
+        output.innerHTML = "🔴 DIFFERENT HASH → Data changed";
+    }
+}
+</script>
+
+</body>
+</html>
